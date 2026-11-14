@@ -43,6 +43,16 @@ description: 组件编码原则审视。用 SOLID 与组件库规约逐切面审
 5. **原则回写**：本轮巡检发现的新原则，回写 component-builder（规约+检查表）与本 skill
    （新尺子或新实战例）——两个 skill 是同一套原则的事前/事后形态。
 
+## 三轮巡检产出（2026-11-14，质量评审 7 缺陷修复后验收 + ocr 委托审查）
+
+| 新原则 | 来源 |
+|---|---|
+| **依赖字节码对齐承诺 JDK**：provided/optional 依赖必须根 dependencyManagement 统一管住——JDK 21 编译不校验 classpath 类版本，漂移只有 JDK 8 消费方运行期才炸；巡检时 `unzip -p <jar> <class> \| xxd -l 8` 查 major（52=J8/55=J11/61=J17）+ `mvn dependency:tree` 双核对 | 2026-11-14 三轮：mybatis-spring 3.0.3/spring-data-redis 3.2.4 双漂移 |
+| **生命周期组件必须有重入语义测试**：看门狗/续期类包装器（WatchdogLockClient）P0 缺陷零测试覆盖——"内层 unlock 停狗"这类重入缺陷只有显式深度语义测试能锁死；新建组件验收清单必含"重入/嵌套作用域"用例 | 2026-11-14 三轮：P0 教训 |
+| **轮次上限与时间窗口分离约束**：等待/轮询循环若用同一计数器约束"竞态重试上限"与"等待窗口"，慢路径会先撞异常而非超时结局——等待轮不计数（attempt--），窗口由单调钟（nanoTime deadline）独立约束 | 2026-11-14 三轮：幂等引擎 P1 |
+| **同故障跨形态语义互证**：DB/Redis 双形态必须注入同一存储故障断言同结局（fail-open 同放行）——切形态改变调用方故障语义是隐蔽的契约破裂；测试要加"故障注入对齐"用例 | 2026-11-14 三轮：lock P1 |
+| **原子布尔替代 volatile check-then-act**：多入口（tick/triggerNow）提交路径的 inFlight 类标记一律 AtomicBoolean.compareAndSet——检查与置位两步必有竞态窗口 | 2026-11-14 三轮：schedule P1 |
+
 ## 二轮巡检产出（2026-10-31，15 项修复回写）
 
 | 新原则 | 来源 |

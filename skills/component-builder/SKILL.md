@@ -146,7 +146,7 @@ README 是**概览**不是参考手册——只放：组件一览表（一句话
   （改参数绑定阈值时刻、`#{now}` 绑定）
 - Spotless（Apache-2.0 头 + import 排序）validate 期门禁；父 pom 管 BOM 与插件版本
 
-## 12 项快速检查表（交付前过一遍）
+## 13 项快速检查表（交付前过一遍）
 
 1. 表三字段齐（id/gmt_create/gmt_modified）且无 AUTO_INCREMENT？
 2. id 来源是 sequence（LongSupplier 注入），starter 缺 generator 快速失败？
@@ -160,3 +160,4 @@ README 是**概览**不是参考手册——只放：组件一览表（一句话
 10. H2 踩坑清单的 5 个坑没再犯？
 11. Spotless + 全模块 verify 绿？
 12. README 有引 jar + 配置即用的最小示例？
+13. 依赖字节码与承诺 JDK 对齐（JDK 8 = v52）：provided/optional 依赖必须由根 dependencyManagement 管住——JDK 21 编译不校验 classpath 类版本，mybatis-spring/spring-data 漂到 3.x(Java 17) 只有 JDK 8 消费方运行期才炸（2026-11-14 实战：JDK 11 本地构建暴露，unzip+xxd 查 major version 实证）
